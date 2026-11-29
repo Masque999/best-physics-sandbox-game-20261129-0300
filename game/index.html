@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0b1220; font-family: "Segoe UI", system-ui, sans-serif; }
+  #app { width: 1280px; margin: 0 auto; padding: 10px 0 16px; }
+  header { display: flex; align-items: baseline; gap: 14px; color: #f2f5fa; padding: 2px 4px 8px; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; }
+  header h1 span { color: #ffc53d; }
+  header p { margin: 0; color: #9fb0c8; font-size: 14px; }
+  #hud { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; color: #dbe4f0; font-size: 14px; }
+  #hud .pill { background: #1b2a44; border: 1px solid #33465f; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  #hud-goal { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #toolbar, #challenges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  button { cursor: pointer; border: 1px solid #33465f; background: #1b2a44; color: #e8eef7; border-radius: 8px; padding: 8px 13px; font-size: 14px; }
+  button:hover { background: #27395a; }
+  button.active { background: #ffc53d; color: #1a1206; border-color: #ffc53d; font-weight: 700; }
+  #challenges button { background: #173324; border-color: #2c5a40; }
+  #challenges button.active { background: #4ade80; color: #06210f; border-color: #4ade80; }
+  #controls { display: flex; gap: 6px; margin-bottom: 8px; }
+  #stage { position: relative; width: 1280px; height: 800px; }
+  #game { display: block; width: 1280px; height: 800px; background: #3d5a80; border-radius: 10px; touch-action: none; cursor: crosshair; }
+  #toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: rgba(16, 24, 40, 0.88); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 15px; opacity: 0; transition: opacity 0.25s; pointer-events: none; max-width: 1100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #toast.show { opacity: 1; }
+  footer { color: #7d8ea6; font-size: 12px; padding: 8px 4px 0; }
+  footer b { color: #aebdd2; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>TUMBLE<span>YARD</span></h1>
+    <p>A physics sandbox — stack it, swing it, smash it, rebuild it.</p>
+  </header>
+  <div id="hud">
+    <span class="pill" id="hud-score">Score 0</span>
+    <span class="pill" id="hud-bodies">0 parts</span>
+    <span id="hud-goal">Free play — build, break, rebuild.</span>
+  </div>
+  <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+  <div id="challenges" role="toolbar" aria-label="Challenges"></div>
+  <div id="controls">
+    <button id="btn-pause" type="button">⏸ Pause</button>
+    <button id="btn-slow" type="button">Slow-mo</button>
+    <button id="btn-clear" type="button">Reset scene</button>
+    <button id="btn-gravity" type="button">Gravity On</button>
+    <button id="btn-mute" type="button">🔊 Sound</button>
+  </div>
+  <div id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="toast"></div>
+  </div>
+  <footer>
+    <b>How to play:</b> pick a tool (keys 1–0), click the yard to build. Grab drags parts around — fling them to smash things.
+    Space pauses, C resets, G toggles zero gravity. ★ challenges give you a goal and a score; free play is always open.
+    No downloads, no accounts — the whole game is this page.
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
